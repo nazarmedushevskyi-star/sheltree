@@ -1,0 +1,56 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+*service-account*.json
+.claude/settings.local.json
+workspace/vault/
+**/secrets*.env
+
+# runtime data of the office
+workspace/*
+!workspace/.gitkeep
+!workspace/social/
+workspace/social/*
+!workspace/social/settings.example.json
+!workspace/social/accounts.example.md
+
+# dependencies, caches, builds
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.playwright-mcp/
+.DS_Store
+*.log
+
+# heavy media and private business output (kept on the Mac, not in git)
+Creatives/**/*
+!Creatives/**/
+!Creatives/**/README.md
+Photos/**/*
+!Photos/README.md
+Research/**/*
+!Research/README.md
+Reports/**/*
+!Reports/README.md
+Music Library/**/*
+!Music Library/README.md
+!Music Library/library.md
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# private knowledge notes (templates are committed)
+knowledge/.obsidian/workspace*.json
+knowledge/agents/*/*
+!knowledge/agents/*/.gitkeep
+knowledge/products/*
+!knowledge/products/_*
+knowledge/research/*
+!knowledge/research/_*
+knowledge/creatives/*
+!knowledge/creatives/_*
+knowledge/decisions/*
+!knowledge/decisions/_*

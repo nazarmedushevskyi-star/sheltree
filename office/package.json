@@ -1,0 +1,5 @@
+{
+  "name": "agents-office",
+  "private": true,
+  "scripts": { "start": "node server.js", "demo": "node server.js --demo" }
+}

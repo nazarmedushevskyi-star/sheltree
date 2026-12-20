@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sheltree creative template</title>
+<style>
+  html,body{margin:0;background:#000;overflow:hidden}
+  canvas{display:block}
+</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Deterministic timeline template for designers (copy this folder into the creative's _work folder).
+// renderFrame(f) draws frame f. No logos (owner's rule). Captions from words.json (tools/video-kit/tts.py).
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 1080), H = +(P.get('h') || 1350), FPS = +(P.get('fps') || 30), S = +(P.get('scale') || 1);
+window.FRAMES = FPS * 8; // set to the real length (e.g. FPS*30)
+const c = document.getElementById('c'); c.width = W * S; c.height = H * S; c.style.width = W + 'px'; c.style.height = H + 'px';
+const g = c.getContext('2d'); g.scale(S, S);
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+let WORDS = [];
+// Example captions; replace with words.json from tts.py: fetch('words.json').then(r=>r.json()).then(j=>WORDS=j.words)
+WORDS = [{w:'Tired',t:0.2,d:0.3},{w:'of',t:0.5,d:0.1},{w:'tangled',t:0.6,d:0.4},{w:'cables?',t:1.0,d:0.5},
+         {w:'This',t:3.0,d:0.2},{w:'fixes',t:3.2,d:0.3},{w:'it.',t:3.5,d:0.3}];
+function caption(t) {
+  const cur = WORDS.filter(q => t >= q.t - 0.05 && t < q.t + Math.max(q.d, 0.35) + 0.6).slice(-4);
+  if (!cur.length) return;
+  g.font = `900 ${Math.round(W * 0.062)}px -apple-system, "Helvetica Neue", Arial, sans-serif`;
+  const text = cur.map(q => q.w).join(' '); const tw = g.measureText(text).width, y = H * 0.80;
+  g.fillStyle = 'rgba(0,0,0,.72)'; const pad = W * 0.03; roundRect(W / 2 - tw / 2 - pad, y - W * 0.06, tw + pad * 2, W * 0.09, 22); g.fill();
+  let x = W / 2 - tw / 2;
+  for (const q of cur) { const on = t >= q.t && t < q.t + q.d + 0.1; g.fillStyle = on ? '#FFD84D' : '#fff'; g.fillText(q.w + ' ', x, y); x += g.measureText(q.w + ' ').width; }
+}
+function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function shopNow(t, t0) { // animated Shop Now pill: slides up, then a soft press/pulse every 1.2 s
+  const k = ease((t - t0) / 0.5); if (k <= 0) return;
+  const pulse = 1 + 0.04 * Math.max(0, Math.sin((t - t0) * Math.PI / 0.6)) * (t - t0 > 0.6 ? 1 : 0);
+  const bw = W * 0.56 * pulse, bh = W * 0.13 * pulse, x = W / 2 - bw / 2, y = H * 0.62 + (1 - k) * 80;
+  g.globalAlpha = k; g.fillStyle = '#FF9900'; roundRect(x, y, bw, bh, bh / 2); g.fill();
+  g.fillStyle = '#111'; g.font = `800 ${Math.round(bh * 0.42)}px -apple-system, "Helvetica Neue", Arial, sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Shop Now  →', W / 2, y + bh / 2); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.globalAlpha = 1;
+}
+window.renderFrame = function (f) {
+  const t = f / FPS;
+  // background "scene": replace with footage frames drawn via drawImage(video/imageSeq)
+  const grd = g.createLinearGradient(0, 0, W, H); grd.addColorStop(0, `hsl(${200 + t * 8},45%,22%)`); grd.addColorStop(1, `hsl(${230 + t * 8},55%,10%)`);
+  g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  // camera push-in on a product placeholder
+  const z = 1 + t * 0.03; g.save(); g.translate(W / 2, H * 0.42); g.scale(z, z);
+  g.fillStyle = 'rgba(255,255,255,.9)'; roundRect(-160, -200, 320, 400, 40); g.fill(); g.restore();
+  caption(t);
+  if (t > 5) shopNow(t, 5);
+};
+window.ready = true;
+</script></body></html>

@@ -1,0 +1,10 @@
+# Python tools for the agents (installed into .venv by `npm run setup`)
+pillow>=10
+numpy>=1.26
+scipy>=1.11
+opencv-python-headless>=4.9
+rembg[cpu]>=2.0.50
+edge-tts>=6.1
+openpyxl>=3.1
+pandas>=2.1
+requests>=2.31

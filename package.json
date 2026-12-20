@@ -1,0 +1,21 @@
+{
+  "name": "sheltree",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sheltree: office of senior AI agents for an Amazon brand (Claude Code agents, skills, MCP servers, office UI, vault, Telegram).",
+  "scripts": {
+    "setup": "bash install.sh",
+    "doctor": "bash install.sh --check",
+    "start": "node office/server.js",
+    "demo": "node office/server.js --demo",
+    "browser": "bash scripts/open-browser.sh",
+    "team": "node office/cli.js team",
+    "autostart": "bash scripts/install-autostart.sh",
+    "autostart:off": "bash scripts/uninstall-autostart.sh"
+  },
+  "dependencies": {
+    "@playwright/mcp": "latest",
+    "playwright-core": "^1.49.0"
+  },
+  "engines": { "node": ">=18" }
+}

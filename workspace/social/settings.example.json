@@ -1,0 +1,7 @@
+{
+  "platforms": ["instagram", "tiktok"],
+  "approval": "owner-first",
+  "link_target": "amazon",
+  "posting_times_et": ["11:30", "19:30"],
+  "notes": "approval: owner-first = the owner's task naming the creative/platform (or an approved content plan via scripts/approve.js) is the OK; auto = smm may publish any queued organic video. link_target: amazon | shopify. Copied to settings.json by npm run setup; only the owner edits it."
+}
